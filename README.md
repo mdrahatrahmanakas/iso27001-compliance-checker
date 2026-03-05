@@ -10,11 +10,12 @@ Built by **Md Rahat Rahman Akas** — ISO 27001:2022 Lead Auditor | GRC & SOC Op
 
 | Feature | Description |
 |---|---|
-| Full Control Coverage | All 93 Annex A controls + Clauses 4–10 (25 requirements) |
+| Full Control Coverage | All 93 Annex A controls + Clauses 4–10 (25 requirements) — 118 total |
+| Risk Posture Rating | Automatically classifies risk as Critical, High, Moderate, or Low |
 | Status Tracking | Mark each control as Compliant, Partial, Non-Compliant, or N/A |
-| Live Scoring | Real-time compliance score with visual progress bar |
+| Live Scoring | Real-time compliance score with colour-coded progress bar |
 | Persistent State | Progress auto-saved to JSON — resume anytime |
-| Audit Notes | Add notes to any control during assessment |
+| Audit Notes | Add audit notes to any control during assessment |
 | Report Export | Generate a structured stakeholder-ready text report |
 | Filtered Review | Filter controls by status (e.g. Non-Compliant only) |
 | Zero Dependencies | Runs on Python 3.10+ with standard library only |
@@ -56,7 +57,7 @@ iso27001-compliance-checker/
 
 ## Usage
 
-On first launch, you will be prompted to enter your organisation name and auditor name. These details appear on all exported reports and can be updated at any time from the main menu.
+On first launch, you will be prompted to enter your organization name and auditor name. These details appear on all exported reports and can be updated at any time from the main menu.
 
 **Main Menu Options**
 
@@ -65,7 +66,7 @@ On first launch, you will be prompted to enter your organisation name and audito
 | 1 | Start or continue an assessment |
 | 2 | Review controls with optional status filter |
 | 3 | Export a compliance report to `reports/` |
-| 4 | Update organisation and auditor information |
+| 4 | Update organization and auditor information |
 | 5 | Reset all assessment data |
 | 0 | Exit |
 
@@ -89,15 +90,39 @@ For each control, select a status and optionally add an audit note. Progress is 
 
 ```
 +------------------------------------------------------------------+
-|         ISO 27001:2022  COMPLIANCE CHECKER  v1.0                |
-|         Md Rahat Rahman Akas  .  Lead Auditor  .  GRC & SOC     |
+|         ISO 27001:2022  COMPLIANCE CHECKER                      |
+|         Gap Assessment & Audit Management Tool  v2.0            |
 +------------------------------------------------------------------+
 
-  Compliance Score  : ████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░  31.2%
-  Assessment Cover  : 45.2% complete  (53/118 controls)
+  Organization  : Acme Corporation
+  Auditor       : Md Rahat Rahman Akas
+  Assessment    : Started 2026-03-01   Last updated 2026-03-04 14:32
 
-  Compliant: 22    Partial: 9    Non-Compliant: 14    N/A: 8    Pending: 64
+  ----------------------------------------------------------------
+
+  COMPLIANCE SCORE    ████████████████████░░░░░░░░░░░░░░░░░░░░░  50.0%
+  RISK POSTURE        HIGH RISK
+
+  COVERAGE            45.2% assessed  (53 of 118 controls)
+
+  22  Compliant        9  Partial       14  Non-Compliant
+   8  Not Applicable  64  Pending
 ```
+
+---
+
+## Risk Posture Rating
+
+The tool automatically assigns a risk rating based on the current compliance score.
+
+| Score | Risk Posture |
+|---|---|
+| 80% and above | LOW RISK |
+| 60% - 79% | MODERATE RISK |
+| 40% - 59% | HIGH RISK |
+| Below 40% | CRITICAL RISK |
+
+The risk posture becomes meaningful once at least 70-80% of controls have been assessed.
 
 ---
 
@@ -115,9 +140,9 @@ Controls marked as Not Applicable or Pending are excluded from the denominator.
 
 Reports are saved as timestamped `.txt` files under the `reports/` directory. Each report includes:
 
-- Organisation name, auditor name, and assessment date
-- Executive summary with overall compliance score and progress
-- Full clause-by-clause and Annex A control breakdown
+- Organization name, auditor name, and assessment date
+- Executive summary with overall compliance score and risk posture
+- Full clause-by-clause and Annex A control breakdown with status per control
 - Dedicated remediation section listing all Non-Compliant and Partial controls with audit notes
 
 ```
@@ -126,12 +151,13 @@ Reports are saved as timestamped `.txt` files under the `reports/` directory. Ea
 ======================================================================
   Organization : Acme Corporation
   Auditor      : Md Rahat Rahman Akas
-  Started      : 2025-03-01
-  Generated    : 2025-03-04 14:32
+  Started      : 2026-03-01
+  Generated    : 2026-03-04 14:32
 
   EXECUTIVE SUMMARY
 ----------------------------------------------------------------------
   Compliance Score     : 67.4%
+  Risk Posture         : MODERATE RISK
   Assessment Progress  : 89.7%
 
   Compliant            : 62
@@ -147,7 +173,7 @@ Reports are saved as timestamped `.txt` files under the `reports/` directory. Ea
 
 | Domain | Controls |
 |---|---|
-| Clause 4–10 (Mandatory Requirements) | 25 |
+| Clause 4-10 (Mandatory Requirements) | 25 |
 | A.5 Organizational Controls | 37 |
 | A.6 People Controls | 8 |
 | A.7 Physical Controls | 14 |
@@ -168,16 +194,16 @@ Reports are saved as timestamped `.txt` files under the `reports/` directory. Ea
 
 ## Author
 
-**Md Rahat Rahman Akas**  
+**Md Rahat Rahman Akas**
 ISO 27001:2022 Lead Auditor | GRC & SOC Operations Specialist
 
-- Email: farhanrahat51@gmail.com  
-- LinkedIn: [md-rahat-rahman-akas-3a51552aa](https://linkedin.com/in/md-rahat-rahman-akas-3a51552aa)  
+- Email: farhanrahat51@gmail.com
+- LinkedIn: [md-rahat-rahman-akas-3a51552aa](https://linkedin.com/in/md-rahat-rahman-akas-3a51552aa)
 - Medium: [@mdrahatrahmanakas](https://medium.com/@mdrahatrahmanakas)
 
 ---
 
 ## License
 
-MIT License — free to use, modify, and distribute with attribution.  
+MIT License — free to use, modify, and distribute with attribution.
 See [LICENSE](./LICENSE) for full terms.
