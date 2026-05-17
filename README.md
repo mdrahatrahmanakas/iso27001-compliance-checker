@@ -198,7 +198,7 @@ Reports are saved as timestamped `.txt` files under the `reports/` directory. Ea
 ISO 27001:2022 Lead Auditor | GRC & SOC Operations Specialist
 
 - Email: farhanrahat51@gmail.com
-- LinkedIn: [md-rahat-rahman-akas-3a51552aa](https://linkedin.com/in/md-rahat-rahman-akas-3a51552aa)
+- LinkedIn: [md-rahat-rahman-akas-3a51552aa](https://linkedin.com/in/mdrahatrahmanakas)
 - Medium: [@mdrahatrahmanakas](https://medium.com/@mdrahatrahmanakas)
 
 ---
